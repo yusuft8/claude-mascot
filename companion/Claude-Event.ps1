@@ -6,7 +6,7 @@ try {
     [IO.Directory]::CreateDirectory($folder) | Out-Null
     $eventFile = Join-Path $folder ('event-' + [Guid]::NewGuid().ToString('N') + '.json')
     $temporary = $eventFile + '.tmp'
-    $event = @{ state = $State; time = [DateTime]::UtcNow.ToString('o') } | ConvertTo-Json -Compress
+    $event = @{ state = $State; source = 'claude'; time = [DateTime]::UtcNow.ToString('o') } | ConvertTo-Json -Compress
     [IO.File]::WriteAllText($temporary, $event, (New-Object Text.UTF8Encoding($false)))
     [IO.File]::Move($temporary, $eventFile)
     Get-ChildItem -LiteralPath $folder -Filter 'event-*.json' -File -ErrorAction SilentlyContinue |

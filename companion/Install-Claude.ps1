@@ -11,6 +11,9 @@ try {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Mascot.ps1') -Destination $CompanionPath -Force
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Claude-Event.ps1') -Destination $CompanionPath -Force
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Start-Mascot.cmd') -Destination $CompanionPath -Force
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Studio.ps1') -Destination $CompanionPath -Force
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Kaiwen.wav.b64') -Destination $CompanionPath -Force
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Kaiwen-LICENSE.txt') -Destination $CompanionPath -Force
     $settingsDir = Split-Path $SettingsPath -Parent
     [IO.Directory]::CreateDirectory($settingsDir) | Out-Null
     if (Test-Path -LiteralPath $SettingsPath) {
