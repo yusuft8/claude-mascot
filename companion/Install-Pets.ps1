@@ -1,17 +1,18 @@
 [CmdletBinding()]
 param(
-    [string]$Destination = $(if ($env:CODEX_HOME) { Join-Path $env:CODEX_HOME 'pets' } else { Join-Path $env:USERPROFILE '.codex/pets' })
+    [string]$Destination = (Join-Path $env:LOCALAPPDATA 'AnimeMascot/pets')
 )
 
 $ErrorActionPreference = 'Stop'
+$packRoot = Split-Path $PSScriptRoot -Parent
 $installedCount = 0
 try {
-    $catalog = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'pets.json') -Raw | ConvertFrom-Json
+    $catalog = Get-Content -LiteralPath (Join-Path $packRoot 'pets.json') -Raw | ConvertFrom-Json
     if ($catalog.Count -eq 0) { throw 'The mascot catalog is empty.' }
     # Validate every bundled image before updating any installed mascot.
     foreach ($pet in $catalog) {
         if ($pet.slug -notmatch '^[a-z0-9-]+$') { throw 'Invalid mascot folder name.' }
-        $source = Join-Path $PSScriptRoot "assets/pets/$($pet.slug).png"
+        $source = Join-Path $packRoot "assets/pets/$($pet.slug).png"
         $bytes = [IO.File]::ReadAllBytes($source)
         $signature = [BitConverter]::ToString($bytes, 0, 8)
         $width = [BitConverter]::ToString($bytes, 16, 4)
@@ -36,7 +37,7 @@ try {
                 Copy-Item -LiteralPath $existing -Destination $backup
             }
         }
-        $source = Join-Path $PSScriptRoot "assets/pets/$($pet.slug).png"
+        $source = Join-Path $packRoot "assets/pets/$($pet.slug).png"
         $spriteTemp = Join-Path $folder ([Guid]::NewGuid().ToString() + '.png')
         Copy-Item -LiteralPath $source -Destination $spriteTemp
         if (Test-Path -LiteralPath $sprite) { [IO.File]::Replace($spriteTemp, $sprite, (Join-Path $backupRoot "$($pet.slug)/spritesheet.png")) }
@@ -51,11 +52,9 @@ try {
     }
     Write-Host ""
     Write-Host "Installed all $installedCount mascots."
-    Write-Host "Open Codex Settings > Mini and pets, refresh the list, and select a mascot."
-    Write-Host "Turkce: Ayarlar > Mini ve maskotlar listesini yenileyip bir karakter sec."
     if (Test-Path -LiteralPath $backupRoot) { Write-Host "Previous versions saved in $backupRoot" }
 } catch {
     Write-Host "Installation stopped after $installedCount mascots. $($_.Exception.Message)" -ForegroundColor Red
-    Write-Host 'Extract the complete ZIP to a folder and run Install-All.cmd again.'
+    Write-Host 'Extract the complete ZIP to a folder and run Install-Claude.cmd again.'
     exit 1
 }

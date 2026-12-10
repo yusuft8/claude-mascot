@@ -1,12 +1,11 @@
 param(
     [string]$SettingsPath = (Join-Path $env:USERPROFILE '.claude/settings.json'),
     [string]$CompanionPath = (Join-Path $env:LOCALAPPDATA 'AnimeMascot'),
-    [string]$PetsPath = $(if ($env:CODEX_HOME) { Join-Path $env:CODEX_HOME 'pets' } else { Join-Path $env:USERPROFILE '.codex/pets' })
+    [string]$PetsPath = (Join-Path $env:LOCALAPPDATA 'AnimeMascot/pets')
 )
 $ErrorActionPreference = 'Stop'
 try {
-    $packRoot = Split-Path $PSScriptRoot -Parent
-    & (Join-Path $packRoot 'Install-All.ps1') -Destination $PetsPath
+    & (Join-Path $PSScriptRoot 'Install-Pets.ps1') -Destination $PetsPath
     if ($LASTEXITCODE) { throw 'Mascot installation failed.' }
     [IO.Directory]::CreateDirectory($CompanionPath) | Out-Null
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Mascot.ps1') -Destination $CompanionPath -Force

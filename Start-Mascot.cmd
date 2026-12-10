@@ -2,7 +2,7 @@
 setlocal
 set "MASCOT_START=%LOCALAPPDATA%\AnimeMascot\Start-Mascot.cmd"
 if not exist "%MASCOT_START%" (
-  echo Run Install-Claude.cmd or Install-OpenCode.cmd first.
+  echo Run Install-Claude.cmd first.
   pause
   exit /b 1
 )

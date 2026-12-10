@@ -1,5 +1,5 @@
 param(
-    [string]$PetsRoot = $(if ($env:CODEX_HOME) { Join-Path $env:CODEX_HOME 'pets' } else { Join-Path $env:USERPROFILE '.codex/pets' }),
+    [string]$PetsRoot = (Join-Path $env:LOCALAPPDATA 'AnimeMascot/pets'),
     [string]$EventRoot = (Join-Path $env:LOCALAPPDATA 'AnimeMascot'),
     [switch]$SelfTest
 )
@@ -20,7 +20,7 @@ $pets = @(Get-ChildItem -LiteralPath $petsRoot -Directory -ErrorAction SilentlyC
     }
 } | Sort-Object Name)
 if ($pets.Count -eq 0) {
-    [Windows.MessageBox]::Show('Run Install-All.cmd first to install the mascots.') | Out-Null
+    [Windows.MessageBox]::Show('Run Install-Claude.cmd first to install the mascots.') | Out-Null
     exit 1
 }
 
