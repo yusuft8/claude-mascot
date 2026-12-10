@@ -27,6 +27,18 @@ The installer works offline. It does three things:
 - **Drag** it to move it; it plays the carrying animation while you drag.
 - When Claude Code finishes a response, the mascot celebrates for a few seconds. The mascot window must be open to see this.
 
+## Anime Mascot Studio
+
+The Studio window opens with the mascot. You can also open it by right-clicking the mascot and choosing **Anime Mascot Studio**. In the Studio you can:
+
+- Pick the desktop character. Your choice is remembered next time.
+- Turn the notification sound on or off. When it is on, a chime plays when Claude Code finishes.
+- Choose your own sound (a PCM WAV file up to 10 MB), listen to it, or go back to the default chime.
+- Listen to installed [Kaiwen Notify](https://github.com/ImtheKaiwen/kaiwen-notify) hooks.
+- Preview the celebration animation.
+
+Settings are saved in `%LOCALAPPDATA%\AnimeMascot\studio.json`.
+
 ## Updating
 
 Download the latest ZIP and run **Install-Claude.cmd** again. Previous character files are backed up in `%LOCALAPPDATA%\AnimeMascot\pet-backups`.
@@ -60,3 +72,5 @@ Download the latest ZIP and run **Install-Claude.cmd** again. Previous character
 ## About the project
 
 An independent fan project with original and anime-inspired mascots. Character names and designs belong to their respective rights holders. Sora is an original companion.
+
+The default notification chime comes from [Kaiwen Notify](https://github.com/ImtheKaiwen/kaiwen-notify) by ImtheKaiwen, under the MIT License (`companion/Kaiwen-LICENSE.txt`).

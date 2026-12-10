@@ -27,6 +27,18 @@ Kurulum internet olmadan çalışır ve üç şey yapar:
 - Yerini değiştirmek için **sürükle**. Sürüklerken taşıma animasyonu oynar.
 - Claude Code bir yanıtı bitirdiğinde maskot birkaç saniye sevinir. Bunu görmek için maskot penceresinin açık olması gerekir.
 
+## Anime Mascot Studio
+
+Studio penceresi maskotla birlikte açılır. Maskota sağ tıklayıp **Anime Mascot Studio** seçeneğiyle de açabilirsin. Studio'da şunları yapabilirsin:
+
+- Masaüstü karakterini seçmek. Seçimin bir sonraki açılışta hatırlanır.
+- Bildirim sesini açıp kapatmak. Açıksa Claude Code bir yanıtı bitirdiğinde zil çalar.
+- Kendi sesini seçmek (en fazla 10 MB, PCM WAV), dinlemek ya da varsayılan zile dönmek.
+- Kurulu [Kaiwen Notify](https://github.com/ImtheKaiwen/kaiwen-notify) bağlantılarını dinlemek.
+- Sevinme animasyonunu denemek.
+
+Ayarlar `%LOCALAPPDATA%\AnimeMascot\studio.json` dosyasına kaydedilir.
+
 ## Güncelleme
 
 En güncel ZIP'i indirip **Install-Claude.cmd** dosyasını yeniden çalıştır. Önceki karakter dosyaları `%LOCALAPPDATA%\AnimeMascot\pet-backups` klasörüne yedeklenir.
@@ -60,3 +72,5 @@ En güncel ZIP'i indirip **Install-Claude.cmd** dosyasını yeniden çalıştır
 ## Proje hakkında
 
 Özgün ve anime esinli maskotlardan oluşan bağımsız bir hayran projesi. Karakter adları ve tasarımları ilgili hak sahiplerine aittir. Sora özgün bir karakterdir.
+
+Varsayılan bildirim zili, ImtheKaiwen'in [Kaiwen Notify](https://github.com/ImtheKaiwen/kaiwen-notify) projesinden alınmıştır ve MIT lisansıyla kullanılmaktadır (`companion/Kaiwen-LICENSE.txt`).
